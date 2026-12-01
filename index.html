@@ -66,8 +66,11 @@
   .hero .label{color:#8f9ab3}
   .hero .label b{color:var(--smu);font-weight:500}
   .hero h1{color:#fff;font-weight:800;text-transform:uppercase;font-size:clamp(64px,11vw,148px);line-height:.86;letter-spacing:-.005em;margin:18px 0 26px}
-  .hero h1 span{display:block}
-  .hero h1 span:last-child{color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.85)}
+  .hero h1 .nm span{display:block}
+  .hero h1 .nm span:last-child{color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.85)}
+  /* Headshot sits beside the name, exactly as tall as its two lines. */
+  .hero h1:has(.headshot){display:flex;align-items:center;gap:.2em;font-size:clamp(52px,7.4vw,104px)}
+  .headshot{flex:none;width:1.72em;height:1.72em;object-fit:cover;border-radius:6px;box-shadow:0 0 0 1px rgba(255,255,255,.14);background:#18223a}
   .lede{font-size:20px;line-height:1.5;max-width:560px;color:#dfe4ef}
   .lede strong{color:#fff;font-weight:600}
   .cta{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap}
@@ -229,7 +232,7 @@
   <div class="wrap hero-grid">
     <div>
       <div class="label rise"><b>&#9632;</b>&nbsp; Data Analyst &middot; Data Pipelines &amp; AI Reporting &middot; Frisco, TX</div>
-      <h1 class="rise d1"><span>Andrew</span><span>Armstrong</span></h1>
+      <h1 class="rise d1"><img class="headshot" src="headshot.jpg" alt="" onerror="this.remove()"><span class="nm"><span>Andrew</span><span>Armstrong</span></span></h1>
       <p class="lede rise d2">Data pipelines, AI-driven reporting, and predictive models at <strong>Optimum</strong>, built for the people making the call. College football analytics on the side, carried over from the coaching staff at <strong>SMU Football</strong>.</p>
       <div class="cta rise d3">
         <a class="btn primary" href="#work">View selected work</a>
