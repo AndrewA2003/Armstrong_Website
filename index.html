@@ -4,346 +4,437 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Andrew Armstrong | Data Analyst & Football Analyst</title>
-<meta name="description" content="Andrew Armstrong: Data Analyst at Optimum, Football Analyst for SMU, MSDS candidate at SMU.">
+<meta name="description" content="Andrew Armstrong: Data Analyst at Optimum, Football Analyst for SMU Football, and M.S. Data Science candidate at SMU.">
+<meta property="og:title" content="Andrew Armstrong | Data Analyst & Football Analyst">
+<meta property="og:description" content="Enterprise analytics at Optimum. Recruiting and opponent analytics for SMU Football.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#121a2b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23121a2b'/%3E%3Ctext x='32' y='44' font-family='Arial Narrow,Arial,sans-serif' font-weight='700' font-size='30' fill='%23fff' text-anchor='middle'%3EAA%3C/text%3E%3Crect x='14' y='52' width='36' height='3' fill='%23c8102e'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
-    --ink:#14182b; --muted:#5b6275; --line:#e3e6ee; --bg:#fafbfd; --card:#ffffff;
-    --blue:#354CA1; --red:#CC0035; --navy:#0f1733;
+    color-scheme: light;
+    --chalk:#f3f5f2;      /* page */
+    --paper:#ffffff;      /* cards */
+    --film:#121a2b;       /* ink + dark bands */
+    --press:#2b4c9b;      /* secondary accent */
+    --smu:#c8102e;        /* primary accent, used sparingly */
+    --slate:#5e6670;      /* muted text */
+    --rule:#d7dcd5;       /* hairlines */
+    --body:#283041;
+    --display:"Barlow Condensed","Arial Narrow",sans-serif;
+    --sans:"IBM Plex Sans",system-ui,-apple-system,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+    --wrap:1120px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:17px}
-  a{color:var(--blue);text-decoration:none}
-  a:hover{text-decoration:underline}
-  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
-  h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.15}
+  html{scroll-behavior:smooth;scroll-padding-top:72px}
+  body{font-family:var(--sans);color:var(--body);background:var(--chalk);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased}
+  a{color:var(--press);text-decoration:none}
+  a:hover{text-decoration:underline;text-underline-offset:3px}
+  :focus-visible{outline:3px solid var(--smu);outline-offset:3px;border-radius:2px}
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+  h1,h2,h3{font-family:var(--display);color:var(--film);line-height:1;font-weight:700;letter-spacing:.01em}
+  .label{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--slate)}
+  .skip{position:absolute;left:-999px;top:8px;background:var(--film);color:#fff;padding:8px 14px;z-index:50}
+  .skip:focus{left:8px}
+
+  /* Signature: yard-line hash marks. Short tick every yard, tall tick every 5. */
+  .hash{height:18px;background:
+      repeating-linear-gradient(90deg, currentColor 0 2px, transparent 2px 60px) bottom left/100% 18px no-repeat,
+      repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 12px) bottom left/100% 8px no-repeat;
+    color:var(--rule)}
+  .hash.on-dark{color:rgba(255,255,255,.18)}
 
   /* nav */
-  nav{position:sticky;top:0;z-index:10;background:rgba(15,23,51,.96);backdrop-filter:blur(6px)}
+  nav{position:sticky;top:0;z-index:20;background:rgba(18,26,43,.97);backdrop-filter:blur(8px)}
   nav .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
-  nav .brand{color:#fff;font-family:"Space Grotesk";font-weight:700;letter-spacing:.3px}
-  nav ul{display:flex;gap:26px;list-style:none}
-  nav ul a{color:#c9cfe3;font-size:15px}
+  .brand{display:flex;align-items:center;gap:10px;color:#fff;font-family:var(--display);font-weight:700;font-size:22px;letter-spacing:.04em;text-transform:uppercase}
+  .brand:hover{text-decoration:none}
+  .brand i{width:8px;height:8px;background:var(--smu);display:inline-block}
+  nav ul{display:flex;gap:28px;list-style:none;align-items:center}
+  nav ul a{color:#b9c1d6;font-size:14px;font-weight:500}
   nav ul a:hover{color:#fff;text-decoration:none}
+  nav ul a.resume{color:#fff;border:1px solid rgba(255,255,255,.35);padding:6px 14px;border-radius:4px}
+  nav ul a.resume:hover{background:#fff;color:var(--film)}
 
   /* hero */
-  header.hero{background:var(--navy);color:#fff;padding:96px 0 88px;position:relative;overflow:hidden}
-  header.hero:after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;
-    background:radial-gradient(circle,rgba(53,76,161,.55),rgba(53,76,161,0) 70%)}
-  .eyebrow{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#9fb0e8;font-weight:600}
-  .hero h1{font-size:clamp(40px,6vw,64px);margin:14px 0 18px}
-  .hero h1 span{color:#ff4d6d}
-  .hero p.lede{max-width:640px;color:#d3d8ea;font-size:19px}
-  .tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
-  .tag{border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:6px 14px;font-size:14px;color:#e6e9f4}
-  .cta{display:flex;gap:14px;margin-top:36px;flex-wrap:wrap}
-  .btn{display:inline-block;padding:11px 20px;border-radius:8px;font-weight:600;font-size:15px}
-  .btn.primary{background:var(--red);color:#fff}
+  .hero{background:var(--film);color:#dfe4ef;padding:84px 0 0;position:relative;overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1.45fr 1fr;gap:56px;align-items:end;padding-bottom:64px}
+  .hero .label{color:#8f9ab3}
+  .hero .label b{color:var(--smu);font-weight:500}
+  .hero h1{color:#fff;font-weight:800;text-transform:uppercase;font-size:clamp(64px,11vw,148px);line-height:.86;letter-spacing:-.005em;margin:18px 0 26px}
+  .hero h1 span{display:block}
+  .hero h1 span:last-child{color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.85)}
+  .lede{font-size:20px;line-height:1.5;max-width:560px;color:#dfe4ef}
+  .lede strong{color:#fff;font-weight:600}
+  .cta{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:4px;font-weight:600;font-size:15px;transition:background .15s,color .15s,border-color .15s}
+  .btn:hover{text-decoration:none}
+  .btn.primary{background:var(--smu);color:#fff}
+  .btn.primary:hover{background:#a50d26}
   .btn.ghost{border:1px solid rgba(255,255,255,.35);color:#fff}
-  .btn:hover{text-decoration:none;filter:brightness(1.08)}
+  .btn.ghost:hover{border-color:#fff;background:rgba(255,255,255,.06)}
 
-  section{padding:84px 0;border-bottom:1px solid var(--line)}
-  section h2{font-size:34px;margin-bottom:10px}
-  section .sub{color:var(--muted);max-width:680px;margin-bottom:40px}
+  /* measurables card */
+  .card{background:#18223a;border:1px solid rgba(255,255,255,.1);border-radius:6px;overflow:hidden}
+  .card header{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid rgba(255,255,255,.1)}
+  .card header .label{color:#c3cbe0}
+  .live{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#9fe0b4}
+  .live:before{content:"";width:7px;height:7px;border-radius:50%;background:#4ade80}
+  .card dl{display:grid;grid-template-columns:auto 1fr}
+  .card dt,.card dd{padding:12px 20px;border-bottom:1px solid rgba(255,255,255,.07)}
+  .card dt{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#8f9ab3;padding-right:8px;padding-top:15px}
+  .card dd{color:#fff;font-size:15px;font-weight:500}
+  .card dd small{display:block;color:#9aa4bb;font-weight:400;font-size:13.5px}
+  .card dt:nth-last-child(2),.card dd:last-child{border-bottom:0}
 
-  /* roles */
-  .roles{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-  .role{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:30px;border-top:4px solid var(--blue)}
-  .role.smu{border-top-color:var(--red)}
-  .role .org{font-size:13px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
-  .role h3{font-size:23px;margin:6px 0 14px}
-  .role ul{padding-left:18px;color:#2c3247}
-  .role li{margin-bottom:8px}
-  .stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-  .chip{background:#eef1f8;color:#2c3a6e;border-radius:6px;padding:3px 10px;font-size:13px;font-weight:500}
+  /* sections */
+  section{padding:96px 0 104px}
+  .sec-head{display:grid;grid-template-columns:minmax(240px,max-content) 1fr;gap:40px;margin-bottom:48px;align-items:end}
+  .sec-head h2{font-size:clamp(40px,5vw,56px);text-transform:uppercase}
+  .sec-head p{color:var(--slate);max-width:600px;font-size:17px}
 
-  /* projects */
-  .projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
-  .proj{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
-  .proj .band{height:8px;background:linear-gradient(90deg,var(--blue),var(--red))}
-  .proj .body{padding:26px;display:flex;flex-direction:column;flex:1}
-  .proj .kind{font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--red)}
-  .proj h3{font-size:22px;margin:6px 0 12px}
-  .proj p{color:#2c3247;font-size:16px}
-  .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}
-  .stat{background:#f4f6fb;border-radius:10px;padding:12px 14px}
-  .stat b{display:block;font-family:"Space Grotesk";font-size:22px;color:var(--navy)}
-  .stat span{font-size:13px;color:var(--muted)}
-  .links{margin-top:auto;padding-top:18px;display:flex;flex-wrap:wrap;gap:16px;font-weight:600;font-size:15px}
-  .soon{color:var(--muted);font-weight:500;font-style:italic}
+  /* experience: game log */
+  .log{border-top:2px solid var(--film)}
+  .row{display:grid;grid-template-columns:240px 1fr;gap:40px;padding:30px 0;border-bottom:1px solid var(--rule)}
+  .when{font-family:var(--mono);font-size:13px;color:var(--slate);padding-top:6px}
+  .now{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--smu);font-weight:500}
+  .now:before{content:"";width:6px;height:6px;background:var(--smu);border-radius:50%}
+  .row h3{font-size:30px;text-transform:uppercase}
+  .where{font-weight:600;color:var(--press);margin:6px 0 12px;font-size:16px}
+  .row ul{list-style:none;max-width:720px}
+  .row li{position:relative;padding-left:20px;margin-bottom:8px}
+  .row li:before{content:"";position:absolute;left:0;top:.72em;width:9px;height:2px;background:var(--rule)}
+  .row.current li:before{background:var(--smu)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+  .chip{font-family:var(--mono);font-size:12px;color:var(--film);background:var(--paper);border:1px solid var(--rule);border-radius:3px;padding:3px 9px}
+
+  /* work */
+  #work{background:var(--paper);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+  .projects{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  .proj{border:1px solid var(--rule);border-radius:6px;padding:32px;display:flex;flex-direction:column;background:var(--paper);transition:border-color .2s,box-shadow .2s}
+  .proj:hover{border-color:#b9c0b5;box-shadow:0 10px 30px -18px rgba(18,26,43,.35)}
+  .proj .label{color:var(--smu)}
+  .proj h3{font-size:34px;text-transform:uppercase;margin:10px 0 14px}
+  .proj p{margin-bottom:14px}
+  .q{font-style:italic;color:var(--film)}
+  .stats{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin:8px 0 20px}
+  .stat{padding:16px 0}
+  .stat + .stat{padding-left:20px;border-left:1px solid var(--rule)}
+  .stat b{display:block;font-family:var(--display);font-size:38px;font-weight:700;color:var(--film);line-height:1}
+  .stat b em{font-style:normal;color:var(--slate);font-size:22px;font-weight:600}
+  .stat span{font-size:13.5px;color:var(--slate);display:block;margin-top:6px;line-height:1.4}
+  .proj-links{margin-top:auto;padding-top:22px;display:flex;flex-wrap:wrap;gap:22px;font-weight:600;font-size:15px}
+  .pending{font-family:var(--mono);font-size:12px;color:var(--slate);letter-spacing:.04em}
+
+  /* education */
+  .edu{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  .school{border-top:2px solid var(--film);padding-top:22px}
+  .school h3{font-size:30px;text-transform:uppercase;margin:10px 0 8px}
+  .school .deg{font-weight:600;color:var(--film)}
+  .school p{color:var(--body)}
+  .school .meta{color:var(--slate);font-size:15px;margin-top:6px}
 
   /* about */
-  .about{display:grid;grid-template-columns:1.4fr 1fr;gap:48px;align-items:start}
-  .about p{margin-bottom:16px;color:#2c3247}
-  .facts{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px}
-  .facts dt{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);font-weight:600}
-  .facts dd{margin:2px 0 16px;font-weight:500}
+  .about{display:grid;grid-template-columns:240px 1fr 320px;gap:40px}
+  .about .copy p{margin-bottom:18px;max-width:600px}
+  .about .copy p:first-child{font-size:21px;line-height:1.5;color:var(--film)}
+  .toolkit{border-left:1px solid var(--rule);padding-left:28px}
+  .toolkit .chips{margin-top:12px}
+  .toolkit .label + .chips + .label{margin-top:26px;display:block}
 
-  .timeline{position:relative;padding-left:28px;border-left:2px solid var(--line)}
-  .job{position:relative;margin-bottom:38px}
-  .job:last-child{margin-bottom:0}
-  .job:before{content:"";position:absolute;left:-36px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--blue);border:3px solid var(--bg)}
-  .job.smu:before{background:var(--red)}
-  .job .when{font-size:13px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
-  .job h3{font-size:21px;margin:4px 0 2px}
-  .job .where{color:var(--blue);font-weight:600;margin-bottom:8px}
-  .job ul{padding-left:18px;color:#2c3247}
-  .job li{margin-bottom:6px}
-  .edu{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-  .school{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px}
-  .school h3{font-size:20px;margin:4px 0 6px}
-  .school p{color:#2c3247;font-size:16px}
-  @media (max-width:760px){.edu{grid-template-columns:1fr}}
+  /* contact */
+  footer{background:var(--film);color:#b9c1d6;padding:0 0 40px}
+  .contact{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:end;padding-block:80px 72px}
+  footer h2{color:#fff;font-size:clamp(48px,7vw,88px);text-transform:uppercase;font-weight:800;line-height:.9}
+  footer p{font-size:18px;max-width:460px;margin-top:18px}
+  .contact-links{list-style:none;border-top:1px solid rgba(255,255,255,.15)}
+  .contact-links li{border-bottom:1px solid rgba(255,255,255,.15)}
+  .contact-links a{display:flex;justify-content:space-between;align-items:center;padding:16px 4px;color:#fff;font-weight:500;font-size:17px}
+  .contact-links a span{font-family:var(--mono);font-size:12px;color:#8f9ab3;letter-spacing:.06em;text-transform:uppercase}
+  .contact-links a:hover{text-decoration:none;color:#fff;background:rgba(255,255,255,.04)}
+  .contact-links a:hover span{color:var(--smu)}
+  .fine{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-family:var(--mono);font-size:12px;color:#6f7a93;padding-top:28px}
 
-  footer{background:var(--navy);color:#c9cfe3;padding:56px 0}
-  footer h2{color:#fff;font-size:30px;margin-bottom:10px}
-  footer .links a{color:#fff}
-  footer small{display:block;margin-top:36px;color:#7e88a8;font-size:13px}
+  /* load-in */
+  @media (prefers-reduced-motion:no-preference){
+    .rise{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+    .rise.d1{animation-delay:.08s}.rise.d2{animation-delay:.16s}.rise.d3{animation-delay:.24s}
+    @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
+  @media (max-width:960px){
+    .hero-grid{grid-template-columns:1fr;gap:40px}
+    .about{grid-template-columns:1fr}
+    .toolkit{border-left:0;padding-left:0;border-top:1px solid var(--rule);padding-top:24px}
+  }
   @media (max-width:760px){
-    .roles,.about{grid-template-columns:1fr}
-    nav ul{gap:16px}
+    body{font-size:16px}
+    nav ul{gap:18px}
     nav ul li.hide-sm{display:none}
-    section{padding:64px 0}
+    .hero{padding-top:56px}
+    .lede{font-size:18px}
+    section{padding:64px 0 72px}
+    .sec-head,.row{grid-template-columns:1fr;gap:10px}
+    .sec-head{margin-bottom:32px}
+    .row{padding:24px 0}
+    .when{padding-top:0}
+    .projects,.edu,.contact{grid-template-columns:1fr}
+    .proj{padding:24px}
+    .contact{padding-block:56px 48px}
+  }
+  @media (max-width:400px){
+    .card dl{grid-template-columns:1fr}
+    .card dt{padding-bottom:0;border-bottom:0}
+    .stats{grid-template-columns:1fr}
+    .stat + .stat{padding-left:0;border-left:0;border-top:1px solid var(--rule)}
   }
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-<nav>
+<nav aria-label="Primary">
   <div class="wrap">
-    <a class="brand" href="#top">Andrew Armstrong</a>
+    <a class="brand" href="#top"><i aria-hidden="true"></i>Armstrong</a>
     <ul>
+      <li><a href="#experience">Experience</a></li>
       <li><a href="#work">Work</a></li>
-      <li class="hide-sm"><a href="#experience">Experience</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li class="hide-sm"><a href="#about">About</a></li>
-      <li><a href="#contact">Contact</a></li>
+      <li class="hide-sm"><a href="#education">Education</a></li>
+      <li class="hide-sm"><a href="#contact">Contact</a></li>
+      <li><a class="resume" data-link="resume" href="#">Résumé</a></li>
     </ul>
   </div>
 </nav>
 
 <header class="hero" id="top">
-  <div class="wrap">
-    <div class="eyebrow">Data Analyst &middot; Football Analyst &middot; MSDS Candidate</div>
-    <h1>Andrew Armstrong<span>.</span></h1>
-    <p class="lede">I build analytics that people actually use, from enterprise reporting at Optimum to recruiting evaluation and opponent scouting for SMU Football.</p>
-    <div class="tags">
-      <span class="tag">Optimum &middot; Plano, TX</span>
-      <span class="tag">SMU Football</span>
-      <span class="tag">SMU &middot; Data Science</span>
-      <span class="tag">Frisco, TX</span>
+  <div class="wrap hero-grid">
+    <div>
+      <div class="label rise"><b>&#9632;</b>&nbsp; Data Analyst &middot; Football Analyst &middot; Frisco, TX</div>
+      <h1 class="rise d1"><span>Andrew</span><span>Armstrong</span></h1>
+      <p class="lede rise d2">I build the reports people make decisions from: <strong>executive dashboards at Optimum</strong> and <strong>recruiting and opponent analysis for SMU Football</strong>. Same habits for both audiences: clean data, honest models, and a clear answer.</p>
+      <div class="cta rise d3">
+        <a class="btn primary" href="#work">View selected work</a>
+        <a class="btn ghost" data-link="email" href="#">Get in touch</a>
+      </div>
     </div>
-    <div class="cta">
-      <a class="btn primary" href="#projects">See my projects</a>
-      <a class="btn ghost" data-link="github" href="#">GitHub</a>
-    </div>
+
+    <aside class="card rise d2" aria-label="Quick profile">
+      <header><span class="label">Profile</span><span class="live">Open to opportunities</span></header>
+      <dl>
+        <dt>Now</dt><dd>Data Analyst, Optimum<small>Plano, Texas</small></dd>
+        <dt>Also</dt><dd>Football Analyst, SMU Football<small>Dallas, Texas</small></dd>
+        <dt>Study</dt><dd>M.S. Data Science, SMU<small>Expected May 2027</small></dd>
+        <dt>Degree</dt><dd>B.A. Mathematics, Univ. of Richmond<small>Minor in Data Science &amp; Statistics</small></dd>
+        <dt>Stack</dt><dd>Python &middot; R &middot; SQL &middot; Power BI</dd>
+      </dl>
+    </aside>
   </div>
+  <div class="wrap"><div class="hash on-dark" aria-hidden="true"></div></div>
 </header>
 
-<section id="work">
-  <div class="wrap">
-    <h2>What I do</h2>
-    <p class="sub">My work sits where enterprise analytics and Division I sports analytics meet: the same habits of clean data, honest modeling, and clear dashboards, applied to two very different audiences.</p>
-
-    <div class="roles">
-      <article class="role">
-        <div class="org">Optimum &middot; Plano, Texas</div>
-        <h3>Data Analyst</h3>
-        <ul>
-          <li>Build predictive models and data pipelines in Python and R, using AI tools to speed up development and code review.</li>
-          <li>Design Power BI and HTML dashboards that turn ServiceNow data into decision-ready views for executives and management.</li>
-          <li>Pair every dashboard with data-driven recommendations, not just charts.</li>
-        </ul>
-        <div class="stack">
-          <span class="chip">Python</span><span class="chip">R</span><span class="chip">SQL</span><span class="chip">Power BI</span>
-          <span class="chip">HTML dashboards</span><span class="chip">ServiceNow</span><span class="chip">AI tools</span>
-        </div>
-      </article>
-
-      <article class="role smu">
-        <div class="org">SMU Football &middot; Coaching Staff</div>
-        <h3>Football Analyst</h3>
-        <ul>
-          <li>Analyze scouting and player performance data to evaluate potential recruits and opposing players.</li>
-          <li>Deliver actionable insights and visual reports to the coaching staff for recruiting strategy and game preparation.</li>
-          <li>Build weekly opponent scouting views so coaches can get to what matters quickly.</li>
-        </ul>
-        <div class="stack">
-          <span class="chip">R</span><span class="chip">Data visualization</span><span class="chip">Opponent scouting</span>
-          <span class="chip">Recruiting analytics</span>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
+<main id="main">
 
 <section id="experience">
   <div class="wrap">
-    <h2>Experience</h2>
-    <p class="sub">From data integrity and risk analytics to executive dashboards and Division I football.</p>
-    <div class="timeline">
-      <div class="job">
-        <div class="when">December 2025 &ndash; Present</div>
-        <h3>Data Analyst</h3>
-        <div class="where">Optimum &middot; Plano, Texas</div>
-        <ul>
-          <li>Built predictive models and data pipelines using Python and R, with AI tools to accelerate development and code review.</li>
-          <li>Designed Power BI and HTML dashboards translating ServiceNow data into decision-ready views for executives and management.</li>
-        </ul>
-      </div>
-      <div class="job smu">
-        <div class="when">Current</div>
-        <h3>Football Analyst</h3>
-        <div class="where">SMU Football &middot; Dallas, Texas</div>
-        <ul>
-          <li>Analyze scouting and player performance data using R and data visualization tools to evaluate recruits and opposing players.</li>
-          <li>Deliver actionable insights and visual reports to the coaching staff, sharpening recruiting strategy and game preparation.</li>
-        </ul>
-      </div>
-      <div class="job">
-        <div class="when">June &ndash; August 2025</div>
-        <h3>Data Integrity Specialist Intern</h3>
-        <div class="where">Ingram Micro &middot; Buffalo, New York</div>
-        <ul>
-          <li>Analyzed and streamlined sales data using Python, Excel, and Ingram Micro's Xvantage platform to generate accurate quotes and ensure data integrity.</li>
-          <li>Developed and presented data quality reports and actionable insights to clients.</li>
-        </ul>
-      </div>
-      <div class="job">
-        <div class="when">June &ndash; August 2024</div>
-        <h3>Data Analytics Intern</h3>
-        <div class="where">Exiger &middot; Richmond, Virginia</div>
-        <ul>
-          <li>Analyzed and adjudicated complex datasets for Exiger's DDIQ and RTIQ platforms, which power business risk reports and dashboards for government clients.</li>
-          <li>Researched executive officers of commercial companies through third-party databases and wrote client reports.</li>
-        </ul>
-      </div>
+    <div class="sec-head">
+      <h2>Experience</h2>
+      <p>Enterprise analytics during the week, Division I football on the weekend, with data integrity and risk work before that.</p>
     </div>
 
-    <h2 style="margin-top:72px">Education</h2>
-    <p class="sub">Math foundation, data science focus.</p>
-    <div class="edu">
-      <div class="school">
-        <div class="when" style="font-size:13px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--muted)">August 2025 &ndash; Expected May 2027</div>
-        <h3>Southern Methodist University</h3>
-        <p>Master's in Data Science<br>Dallas, Texas</p>
-      </div>
-      <div class="school">
-        <div class="when" style="font-size:13px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--muted)">2021 &ndash; 2025</div>
-        <h3>University of Richmond</h3>
-        <p>B.A. in Mathematics, Minor in Data Science &amp; Statistics<br>Phi Eta Sigma Honors &middot; Lambda Chi Alpha chapter treasurer (2022&ndash;2023)</p>
-      </div>
+    <div class="log">
+      <article class="row current">
+        <div class="when">Dec 2025 &ndash; Present<br><span class="now">Current</span></div>
+        <div>
+          <h3>Data Analyst</h3>
+          <div class="where">Optimum &middot; Plano, Texas</div>
+          <ul>
+            <li>Build predictive models and data pipelines in Python and R, using AI tools to speed up development and code review.</li>
+            <li>Design Power BI and HTML dashboards that turn ServiceNow data into decision-ready views for executives and management.</li>
+            <li>Pair every dashboard with a data-driven recommendation, not just charts.</li>
+          </ul>
+          <div class="chips"><span class="chip">Python</span><span class="chip">R</span><span class="chip">SQL</span><span class="chip">Power BI</span><span class="chip">ServiceNow</span></div>
+        </div>
+      </article>
+
+      <article class="row current">
+        <div class="when">Present<br><span class="now">Current</span></div>
+        <div>
+          <h3>Football Analyst</h3>
+          <div class="where">SMU Football &middot; Dallas, Texas</div>
+          <ul>
+            <li>Analyze scouting and player performance data in R to evaluate recruits and opposing players.</li>
+            <li>Deliver visual reports and recommendations to the coaching staff for recruiting strategy and game preparation.</li>
+            <li>Build weekly opponent scouting views so coaches can get to what matters quickly.</li>
+          </ul>
+          <div class="chips"><span class="chip">R</span><span class="chip">Data visualization</span><span class="chip">Opponent scouting</span><span class="chip">Recruiting analytics</span></div>
+        </div>
+      </article>
+
+      <article class="row">
+        <div class="when">Jun &ndash; Aug 2025</div>
+        <div>
+          <h3>Data Integrity Specialist Intern</h3>
+          <div class="where">Ingram Micro &middot; Buffalo, New York</div>
+          <ul>
+            <li>Analyzed and streamlined sales data with Python, Excel, and the Xvantage platform to produce accurate quotes and protect data integrity.</li>
+            <li>Built and presented data quality reports and recommendations to clients.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="row">
+        <div class="when">Jun &ndash; Aug 2024</div>
+        <div>
+          <h3>Data Analytics Intern</h3>
+          <div class="where">Exiger &middot; Richmond, Virginia</div>
+          <ul>
+            <li>Analyzed and adjudicated complex datasets for the DDIQ and RTIQ platforms, which power risk reports and dashboards for government clients.</li>
+            <li>Researched executive officers of commercial companies through third-party databases and wrote the client reports.</li>
+          </ul>
+        </div>
+      </article>
     </div>
   </div>
 </section>
 
-<section id="projects">
+<section id="work">
   <div class="wrap">
-    <h2>Dashboards &amp; projects</h2>
-    <p class="sub">A few things I've built. Each one starts with a real question and ends with something a decision-maker can use.</p>
+    <div class="sec-head">
+      <h2>Selected work</h2>
+      <p>Each project starts with a real question and ends with something a decision-maker can act on.</p>
+    </div>
 
     <div class="projects">
       <article class="proj">
-        <div class="band"></div>
-        <div class="body">
-          <div class="kind">Interactive dashboard</div>
-          <h3>College Football Dashboard</h3>
-          <p>An interactive dashboard for exploring college football team and player performance. It's built so you can filter, compare, and get to the story in the numbers quickly, the same way I approach scouting work for SMU.</p>
-          <div class="stack">
-            <span class="chip">Python</span><span class="chip">Plotly</span><span class="chip">HTML</span>
-          </div>
-          <div class="links">
-            <a data-link="cfbDashboard" href="#">Open the dashboard &rarr;</a>
-            <a data-link="cfbRepo" href="#">Code</a>
-          </div>
+        <div class="label">Interactive dashboard &middot; Football</div>
+        <h3>College Football Dashboard</h3>
+        <p class="q">How do teams and players compare, and where is the story in the numbers?</p>
+        <p>An interactive dashboard for exploring college football team and player performance. Filter, compare, and get to the answer quickly, the same way I build scouting views for SMU's coaching staff.</p>
+        <div class="chips"><span class="chip">Python</span><span class="chip">Plotly</span><span class="chip">HTML</span></div>
+        <div class="proj-links" data-fallback="Live link coming soon">
+          <a data-link="cfbDashboard" href="#">Open the dashboard &rarr;</a>
+          <a data-link="cfbRepo" href="#">Source code</a>
         </div>
       </article>
 
       <article class="proj">
-        <div class="band"></div>
-        <div class="body">
-          <div class="kind">DS 6306 &middot; Case Study</div>
-          <h3>Employee Attrition Prediction</h3>
-          <p>Which employees are most likely to leave, and what would keeping them be worth? Using 870 employee records, I explored what drives attrition and built KNN and Naive Bayes models to flag at-risk employees for a retention incentive.</p>
-          <div class="stats">
-            <div class="stat"><b>31.7% vs 9.7%</b><span>attrition with vs. without overtime</span></div>
-            <div class="stat"><b>45.3%</b><span>attrition among sales reps</span></div>
-          </div>
-          <p>Overtime was the strongest driver. Single, early-career, and Job Level 1 employees were the highest-risk groups, and those groups are where I recommended focusing retention programs.</p>
-          <div class="stack">
-            <span class="chip">R</span><span class="chip">KNN</span><span class="chip">Naive Bayes</span><span class="chip">Cross-validation</span>
-          </div>
-          <div class="links">
-            <a href="https://youtu.be/DtGykAl9BqY" target="_blank" rel="noopener">Watch the presentation &rarr;</a>
-            <a data-link="project1Repo" href="#">Code &amp; README</a>
-          </div>
+        <div class="label">Predictive modeling &middot; HR analytics</div>
+        <h3>Employee Attrition Prediction</h3>
+        <p class="q">Which employees are most likely to leave, and what is keeping them worth?</p>
+        <p>Using 870 employee records, I identified the drivers of attrition and built KNN and Naive Bayes models to flag at-risk employees for a retention incentive.</p>
+        <div class="stats">
+          <div class="stat"><b>31.7% <em>vs</em> 9.7%</b><span>Attrition with vs. without overtime</span></div>
+          <div class="stat"><b>45.3%</b><span>Attrition among sales representatives</span></div>
+        </div>
+        <p>Overtime was the strongest driver. Single, early-career, and Job Level 1 employees were the highest-risk groups, so that's where I recommended focusing retention spend.</p>
+        <div class="chips"><span class="chip">R</span><span class="chip">KNN</span><span class="chip">Naive Bayes</span><span class="chip">Cross-validation</span></div>
+        <div class="proj-links">
+          <a href="https://youtu.be/DtGykAl9BqY">Watch the presentation &rarr;</a>
+          <a data-link="project1Repo" href="#">Code &amp; README</a>
         </div>
       </article>
     </div>
   </div>
 </section>
 
-<section id="about">
-  <div class="wrap about">
-    <div>
-      <h2>About me</h2>
-      <p class="sub" style="margin-bottom:24px">Analyst by day, football analyst by Saturday, data science student by night.</p>
-      <p>I'm a Data Analyst at Optimum and a Football Analyst on SMU's coaching staff, and I'm pursuing a master's in data science at SMU. Before that, I studied mathematics with a minor in data science and statistics at the University of Richmond, and interned in data roles at Exiger and Ingram Micro.</p>
-      <p>I don't see enterprise and sports analytics as two separate careers. Both come down to the same thing: getting the right data in front of the people making the call, in a form they trust. My long-term goal is a full-time career in sports analytics.</p>
+<section id="education">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Education</h2>
+      <p>A mathematics foundation, now focused on applied data science.</p>
     </div>
-    <dl class="facts">
-      <dt>Currently</dt><dd>Data Analyst, Optimum</dd>
-      <dt>Also</dt><dd>Football Analyst, SMU Football</dd>
-      <dt>Studying</dt><dd>Data Science, SMU (May 2027)</dd>
-      <dt>Undergrad</dt><dd>B.A. Mathematics, University of Richmond</dd>
-      <dt>Based in</dt><dd>Frisco, Texas</dd>
-      <dt>Toolkit</dt><dd>SQL, R, Python, SAS, Excel, AWS, Power BI, Tableau, Quarto</dd>
-    </dl>
+    <div class="edu">
+      <div class="school">
+        <div class="when">Aug 2025 &ndash; May 2027 (expected)</div>
+        <h3>Southern Methodist University</h3>
+        <p class="deg">M.S. in Data Science</p>
+        <p class="meta">Dallas, Texas</p>
+      </div>
+      <div class="school">
+        <div class="when">2021 &ndash; 2025</div>
+        <h3>University of Richmond</h3>
+        <p class="deg">B.A. in Mathematics &middot; Minor in Data Science &amp; Statistics</p>
+        <p class="meta">Phi Eta Sigma Honor Society &middot; Lambda Chi Alpha chapter treasurer, 2022&ndash;2023</p>
+      </div>
+    </div>
   </div>
 </section>
 
-<footer id="contact">
-  <div class="wrap">
-    <h2>Let's talk.</h2>
-    <p>Interested in analytics, sports data, or working together? Reach out.</p>
-    <div class="links" style="margin-top:22px">
-      <a data-link="email" href="#">Email</a>
-      <a data-link="linkedin" href="#">LinkedIn</a>
-      <a data-link="github" href="#">GitHub</a>
+<section id="about" style="padding-top:0">
+  <div class="wrap"><div class="hash" aria-hidden="true" style="margin-bottom:88px"></div></div>
+  <div class="wrap about">
+    <h2 style="font-size:clamp(40px,5vw,56px);text-transform:uppercase">About</h2>
+    <div class="copy">
+      <p>I don't see enterprise analytics and sports analytics as two separate careers. Both come down to getting the right data in front of the person making the call, in a form they trust.</p>
+      <p>I'm a Data Analyst at Optimum and a Football Analyst on SMU's coaching staff while completing a master's in data science at SMU. Before that I studied mathematics at the University of Richmond and interned in data roles at Exiger and Ingram Micro.</p>
+      <p>Long term, I'm building toward a full-time career in sports analytics.</p>
     </div>
-    <small>&copy; <span id="yr"></span> Andrew Armstrong &middot; Hosted on GitHub Pages</small>
+    <div class="toolkit">
+      <span class="label">Languages &amp; analysis</span>
+      <div class="chips"><span class="chip">SQL</span><span class="chip">R</span><span class="chip">Python</span><span class="chip">SAS</span><span class="chip">Excel</span><span class="chip">Quarto</span></div>
+      <span class="label">BI &amp; platforms</span>
+      <div class="chips"><span class="chip">Power BI</span><span class="chip">Tableau</span><span class="chip">AWS</span><span class="chip">ServiceNow</span></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer id="contact">
+  <div class="wrap contact">
+    <div>
+      <h2>Let's talk.</h2>
+      <p>Hiring for analytics, sports data, or something in between? I'd like to hear about it.</p>
+    </div>
+    <ul class="contact-links">
+      <li><a data-link="email" href="#">Email <span>Write me</span></a></li>
+      <li><a data-link="linkedin" href="#">LinkedIn <span>Connect</span></a></li>
+      <li><a data-link="github" href="#">GitHub <span>AndrewA2003</span></a></li>
+      <li><a data-link="resume" href="#">Résumé <span>PDF</span></a></li>
+    </ul>
+  </div>
+  <div class="wrap"><div class="hash on-dark" aria-hidden="true"></div>
+    <div class="fine"><span>&copy; <span id="yr"></span> Andrew Armstrong</span><span>Frisco, Texas</span></div>
   </div>
 </footer>
 
 <script>
   /* ===== EDIT YOUR LINKS HERE =====
-     Paste a URL between the quotes. Any link left blank shows "coming soon". */
+     Paste a URL between the quotes. A link left as "" or "#" is hidden,
+     so visitors never land on a dead link. */
   const LINKS = {
-    // "#" = placeholder: shows as a normal link but goes nowhere yet.
     github:       "https://github.com/AndrewA2003",
-    linkedin:     "#",  // e.g. "https://www.linkedin.com/in/your-name"
+    linkedin:     "",  // e.g. "https://www.linkedin.com/in/your-name"
     email:        "mailto:aj2k3510@gmail.com",
-    cfbDashboard: "#",  // public URL of the college football dashboard
-    cfbRepo:      "#",  // GitHub repo for the dashboard
-    project1Repo: "#"   // e.g. "https://github.com/your-username/DS6306-Project1"
+    resume:       "",  // e.g. "resume.pdf" (add the file to this repo)
+    cfbDashboard: "",  // public URL of the college football dashboard
+    cfbRepo:      "",  // GitHub repo for the dashboard
+    project1Repo: ""   // e.g. "https://github.com/AndrewA2003/DS6306-Project1"
   };
 
   document.querySelectorAll("[data-link]").forEach(a => {
-    const url = LINKS[a.dataset.link];
-    if (url) {
-      a.href = url;
-      if (!url.startsWith("mailto:") && !url.startsWith("#")) { a.target = "_blank"; a.rel = "noopener"; }
-    } else if (a.classList.contains("btn")) {
-      a.remove();
-    } else {
+    const url = (LINKS[a.dataset.link] || "").trim();
+    if (!url || url === "#") {
+      const li = a.closest(".contact-links li, nav li");
+      (li || a).remove();
+      return;
+    }
+    a.href = url;
+  });
+  /* Open every outside link in a new tab. */
+  document.querySelectorAll('a[href^="http"]').forEach(a => { a.target = "_blank"; a.rel = "noopener"; });
+  /* A project with no live links yet says so plainly instead of showing nothing. */
+  document.querySelectorAll("[data-fallback]").forEach(box => {
+    if (!box.querySelector("a")) {
       const s = document.createElement("span");
-      s.className = "soon";
-      s.textContent = a.textContent.replace(/\s*→\s*$/, "") + " (coming soon)";
-      a.replaceWith(s);
+      s.className = "pending";
+      s.textContent = box.dataset.fallback;
+      box.appendChild(s);
     }
   });
   document.getElementById("yr").textContent = new Date().getFullYear();
