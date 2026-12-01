@@ -6,7 +6,7 @@
 <title>Andrew Armstrong | Data Analyst & Football Analyst</title>
 <meta name="description" content="Andrew Armstrong: Data Analyst at Optimum, Football Analyst for SMU Football, and M.S. Data Science candidate at SMU.">
 <meta property="og:title" content="Andrew Armstrong | Data Analyst & Football Analyst">
-<meta property="og:description" content="Enterprise analytics at Optimum. Recruiting and opponent analytics for SMU Football.">
+<meta property="og:description" content="Data pipelines, AI-driven reporting, and data science at Optimum. College football analytics on the side.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#121a2b">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23121a2b'/%3E%3Ctext x='32' y='44' font-family='Arial Narrow,Arial,sans-serif' font-weight='700' font-size='30' fill='%23fff' text-anchor='middle'%3EAA%3C/text%3E%3Crect x='14' y='52' width='36' height='3' fill='%23c8102e'/%3E%3C/svg%3E">
@@ -82,13 +82,14 @@
   .card{background:#18223a;border:1px solid rgba(255,255,255,.1);border-radius:6px;overflow:hidden}
   .card header{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid rgba(255,255,255,.1)}
   .card header .label{color:#c3cbe0}
-  .live{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#9fe0b4}
-  .live:before{content:"";width:7px;height:7px;border-radius:50%;background:#4ade80}
   .card dl{display:grid;grid-template-columns:auto 1fr}
   .card dt,.card dd{padding:12px 20px;border-bottom:1px solid rgba(255,255,255,.07)}
   .card dt{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#8f9ab3;padding-right:8px;padding-top:15px}
   .card dd{color:#fff;font-size:15px;font-weight:500}
   .card dd small{display:block;color:#9aa4bb;font-weight:400;font-size:13.5px}
+  .card dd.has-logo{display:flex;justify-content:space-between;align-items:center;gap:14px}
+  .card .logo{--u:.68;width:calc(96px*var(--u));justify-content:center}
+  .card .logo img{filter:brightness(0) invert(1);opacity:.82}
   .card dt:nth-last-child(2),.card dd:last-child{border-bottom:0}
 
   /* sections */
@@ -103,12 +104,24 @@
   .when{font-family:var(--mono);font-size:13px;color:var(--slate);padding-top:6px}
   .now{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--smu);font-weight:500}
   .now:before{content:"";width:6px;height:6px;background:var(--smu);border-radius:50%}
+  .now.side{color:var(--slate)}
+  .now.side:before{background:var(--slate)}
   .row h3{font-size:30px;text-transform:uppercase}
   .where{font-weight:600;color:var(--press);margin:6px 0 12px;font-size:16px}
   .row ul{list-style:none;max-width:720px}
   .row li{position:relative;padding-left:20px;margin-bottom:8px}
   .row li:before{content:"";position:absolute;left:0;top:.72em;width:9px;height:2px;background:var(--rule)}
   .row.current li:before{background:var(--smu)}
+  /* Logos are sized by area, not height, so a wide wordmark, a landscape
+     mark, and a tall mark carry the same visual weight. --u scales the set. */
+  .logo{--u:1;display:inline-flex;align-items:center;height:calc(52px*var(--u));flex:none}
+  .logo img{display:block;height:auto;max-height:100%}
+  .logo img[src*="optimum"]{width:calc(96px*var(--u))}
+  .logo img[src*="smu"]{width:calc(66px*var(--u))}
+  .logo img[src*="richmond"]{width:calc(37px*var(--u))}
+  .logo img[src*="ingram"]{width:calc(112px*var(--u))}
+  .logo img[src*="exiger"]{width:calc(100px*var(--u))}
+  .when .logo{margin-bottom:14px}
   .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
   .chip{font-family:var(--mono);font-size:12px;color:var(--film);background:var(--paper);border:1px solid var(--rule);border-radius:3px;padding:3px 9px}
 
@@ -133,6 +146,7 @@
   /* education */
   .edu{display:grid;grid-template-columns:1fr 1fr;gap:28px}
   .school{border-top:2px solid var(--film);padding-top:22px}
+  .school-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
   .school h3{font-size:30px;text-transform:uppercase;margin:10px 0 8px}
   .school .deg{font-weight:600;color:var(--film)}
   .school p{color:var(--body)}
@@ -214,9 +228,9 @@
 <header class="hero" id="top">
   <div class="wrap hero-grid">
     <div>
-      <div class="label rise"><b>&#9632;</b>&nbsp; Data Analyst &middot; Football Analyst &middot; Frisco, TX</div>
+      <div class="label rise"><b>&#9632;</b>&nbsp; Data Analyst &middot; Data Pipelines &amp; AI Reporting &middot; Frisco, TX</div>
       <h1 class="rise d1"><span>Andrew</span><span>Armstrong</span></h1>
-      <p class="lede rise d2">I build the reports people make decisions from: <strong>executive dashboards at Optimum</strong> and <strong>recruiting and opponent analysis for SMU Football</strong>. Same habits for both audiences: clean data, honest models, and a clear answer.</p>
+      <p class="lede rise d2">Data pipelines, AI-driven reporting, and predictive models at <strong>Optimum</strong>, built for the people making the call. College football analytics on the side, carried over from the coaching staff at <strong>SMU Football</strong>.</p>
       <div class="cta rise d3">
         <a class="btn primary" href="#work">View selected work</a>
         <a class="btn ghost" data-link="email" href="#">Get in touch</a>
@@ -224,13 +238,13 @@
     </div>
 
     <aside class="card rise d2" aria-label="Quick profile">
-      <header><span class="label">Profile</span><span class="live">Open to opportunities</span></header>
+      <header><span class="label">Profile</span></header>
       <dl>
-        <dt>Now</dt><dd>Data Analyst, Optimum<small>Plano, Texas</small></dd>
-        <dt>Also</dt><dd>Football Analyst, SMU Football<small>Dallas, Texas</small></dd>
-        <dt>Study</dt><dd>M.S. Data Science, SMU<small>Expected May 2027</small></dd>
-        <dt>Degree</dt><dd>B.A. Mathematics, Univ. of Richmond<small>Minor in Data Science &amp; Statistics</small></dd>
-        <dt>Stack</dt><dd>Python &middot; R &middot; SQL &middot; Power BI</dd>
+        <dt>Now</dt><dd class="has-logo"><div>Data Analyst, Optimum<small>Data pipelines &middot; AI reporting &middot; data science</small></div><span class="logo"><img src="logos/optimum.webp" alt="Optimum logo" onerror="this.parentNode.remove()"></span></dd>
+        <dt>Before</dt><dd class="has-logo"><div>Football Analyst, SMU Football<small>Football analytics, now a side project</small></div><span class="logo"><img src="logos/smu.svg" alt="SMU logo" onerror="this.parentNode.remove()"></span></dd>
+        <dt>Study</dt><dd class="has-logo"><div>M.S. Data Science, SMU<small>Expected May 2027</small></div><span class="logo"><img src="logos/smu.svg" alt="SMU logo" onerror="this.parentNode.remove()"></span></dd>
+        <dt>Degree</dt><dd class="has-logo"><div>B.A. Mathematics, Univ. of Richmond<small>Minor in Data Science &amp; Statistics</small></div><span class="logo"><img src="logos/richmond.svg" alt="University of Richmond logo" onerror="this.parentNode.remove()"></span></dd>
+        <dt>Stack</dt><dd>AI &middot; Python &middot; R &middot; SQL</dd>
       </dl>
     </aside>
   </div>
@@ -243,57 +257,58 @@
   <div class="wrap">
     <div class="sec-head">
       <h2>Experience</h2>
-      <p>Enterprise analytics during the week, Division I football on the weekend, with data integrity and risk work before that.</p>
+      <p>Data engineering and data science at Optimum. Division I football analytics at SMU. Data integrity and risk work underneath both.</p>
     </div>
 
     <div class="log">
       <article class="row current">
-        <div class="when">Dec 2025 &ndash; Present<br><span class="now">Current</span></div>
+        <div class="when"><span class="logo"><img src="logos/optimum.webp" alt="Optimum logo" onerror="this.parentNode.remove()"></span><br>Dec 2025 &ndash; Present<br><span class="now">Current</span></div>
         <div>
           <h3>Data Analyst</h3>
           <div class="where">Optimum &middot; Plano, Texas</div>
           <ul>
-            <li>Build predictive models and data pipelines in Python and R, using AI tools to speed up development and code review.</li>
-            <li>Design Power BI and HTML dashboards that turn ServiceNow data into decision-ready views for executives and management.</li>
-            <li>Pair every dashboard with a data-driven recommendation, not just charts.</li>
+            <li><b>Data pipelines:</b> Python, R, and SQL pipelines that turn raw ServiceNow data into clean, reporting-ready tables.</li>
+            <li><b>AI for reporting:</b> AI built into the reporting workflow, from writing and reviewing analysis code to shipping Power BI and HTML dashboards for executives and management.</li>
+            <li><b>Data science:</b> predictive models in Python and R, translated into recommendations leadership acts on.</li>
           </ul>
-          <div class="chips"><span class="chip">Python</span><span class="chip">R</span><span class="chip">SQL</span><span class="chip">Power BI</span><span class="chip">ServiceNow</span></div>
+          <div class="chips"><span class="chip">Python</span><span class="chip">R</span><span class="chip">SQL</span><span class="chip">Data pipelines</span><span class="chip">AI-assisted reporting</span><span class="chip">Predictive modeling</span><span class="chip">Power BI</span><span class="chip">ServiceNow</span></div>
         </div>
       </article>
 
-      <article class="row current">
-        <div class="when">Present<br><span class="now">Current</span></div>
+      <article class="row">
+        <div class="when"><span class="logo"><img src="logos/smu.svg" alt="SMU logo" onerror="this.parentNode.remove()"></span><br>Previously<br><span class="now side">Now a side project</span></div>
         <div>
           <h3>Football Analyst</h3>
           <div class="where">SMU Football &middot; Dallas, Texas</div>
           <ul>
-            <li>Analyze scouting and player performance data in R to evaluate recruits and opposing players.</li>
-            <li>Deliver visual reports and recommendations to the coaching staff for recruiting strategy and game preparation.</li>
-            <li>Build weekly opponent scouting views so coaches can get to what matters quickly.</li>
+            <li>Evaluated recruits and opposing players with scouting and player performance data in R.</li>
+            <li>Delivered visual reports to the coaching staff that informed recruiting strategy and game preparation.</li>
+            <li>Built weekly opponent scouting views that put the key tendencies in front of coaches fast.</li>
+            <li>The work continues as a side project: see the College Football Dashboard under Selected work.</li>
           </ul>
           <div class="chips"><span class="chip">R</span><span class="chip">Data visualization</span><span class="chip">Opponent scouting</span><span class="chip">Recruiting analytics</span></div>
         </div>
       </article>
 
       <article class="row">
-        <div class="when">Jun &ndash; Aug 2025</div>
+        <div class="when"><span class="logo"><img src="logos/ingram.svg" alt="Ingram Micro logo" onerror="this.parentNode.remove()"></span><br>Jun &ndash; Aug 2025</div>
         <div>
           <h3>Data Integrity Specialist Intern</h3>
           <div class="where">Ingram Micro &middot; Buffalo, New York</div>
           <ul>
-            <li>Analyzed and streamlined sales data with Python, Excel, and the Xvantage platform to produce accurate quotes and protect data integrity.</li>
+            <li>Cleaned and streamlined sales data in Python, Excel, and Xvantage to produce accurate quotes and protect data integrity.</li>
             <li>Built and presented data quality reports and recommendations to clients.</li>
           </ul>
         </div>
       </article>
 
       <article class="row">
-        <div class="when">Jun &ndash; Aug 2024</div>
+        <div class="when"><span class="logo"><img src="logos/exiger.svg" alt="Exiger logo" onerror="this.parentNode.remove()"></span><br>Jun &ndash; Aug 2024</div>
         <div>
           <h3>Data Analytics Intern</h3>
           <div class="where">Exiger &middot; Richmond, Virginia</div>
           <ul>
-            <li>Analyzed and adjudicated complex datasets for the DDIQ and RTIQ platforms, which power risk reports and dashboards for government clients.</li>
+            <li>Analyzed and adjudicated complex datasets feeding DDIQ and RTIQ, the platforms behind risk reports and dashboards for government clients.</li>
             <li>Researched executive officers of commercial companies through third-party databases and wrote the client reports.</li>
           </ul>
         </div>
@@ -306,15 +321,15 @@
   <div class="wrap">
     <div class="sec-head">
       <h2>Selected work</h2>
-      <p>Each project starts with a real question and ends with something a decision-maker can act on.</p>
+      <p>Every project starts with a real question and ends with an answer a decision-maker can act on.</p>
     </div>
 
     <div class="projects">
       <article class="proj">
-        <div class="label">Interactive dashboard &middot; Football</div>
+        <div class="label">Interactive dashboard &middot; Side project</div>
         <h3>College Football Dashboard</h3>
         <p class="q">How do teams and players compare, and where is the story in the numbers?</p>
-        <p>An interactive dashboard for exploring college football team and player performance. Filter, compare, and get to the answer quickly, the same way I build scouting views for SMU's coaching staff.</p>
+        <p>Team and player performance across college football, built to filter, compare, and surface the story fast. Same approach as the weekly scouting views built for SMU's coaching staff.</p>
         <div class="chips"><span class="chip">Python</span><span class="chip">Plotly</span><span class="chip">HTML</span></div>
         <div class="proj-links" data-fallback="Live link coming soon">
           <a data-link="cfbDashboard" href="#">Open the dashboard &rarr;</a>
@@ -325,13 +340,13 @@
       <article class="proj">
         <div class="label">Predictive modeling &middot; HR analytics</div>
         <h3>Employee Attrition Prediction</h3>
-        <p class="q">Which employees are most likely to leave, and what is keeping them worth?</p>
-        <p>Using 870 employee records, I identified the drivers of attrition and built KNN and Naive Bayes models to flag at-risk employees for a retention incentive.</p>
+        <p class="q">Which employees are most likely to leave, and is keeping them worth it?</p>
+        <p>870 employee records, one objective: flag who leaves before they leave. KNN and Naive Bayes models identify at-risk employees for a targeted retention incentive.</p>
         <div class="stats">
           <div class="stat"><b>31.7% <em>vs</em> 9.7%</b><span>Attrition with vs. without overtime</span></div>
           <div class="stat"><b>45.3%</b><span>Attrition among sales representatives</span></div>
         </div>
-        <p>Overtime was the strongest driver. Single, early-career, and Job Level 1 employees were the highest-risk groups, so that's where I recommended focusing retention spend.</p>
+        <p>Overtime is the strongest driver: attrition more than triples with it. Single, early-career, and Job Level 1 employees carry the highest risk, and that's where retention spend belongs.</p>
         <div class="chips"><span class="chip">R</span><span class="chip">KNN</span><span class="chip">Naive Bayes</span><span class="chip">Cross-validation</span></div>
         <div class="proj-links">
           <a href="https://youtu.be/DtGykAl9BqY">Watch the presentation &rarr;</a>
@@ -346,17 +361,17 @@
   <div class="wrap">
     <div class="sec-head">
       <h2>Education</h2>
-      <p>A mathematics foundation, now focused on applied data science.</p>
+      <p>Mathematics foundation. Applied data science focus.</p>
     </div>
     <div class="edu">
       <div class="school">
-        <div class="when">Aug 2025 &ndash; May 2027 (expected)</div>
+        <div class="school-top"><div class="when">Aug 2025 &ndash; May 2027 (expected)</div><span class="logo"><img src="logos/smu.svg" alt="SMU logo" onerror="this.parentNode.remove()"></span></div>
         <h3>Southern Methodist University</h3>
         <p class="deg">M.S. in Data Science</p>
         <p class="meta">Dallas, Texas</p>
       </div>
       <div class="school">
-        <div class="when">2021 &ndash; 2025</div>
+        <div class="school-top"><div class="when">2021 &ndash; 2025</div><span class="logo"><img src="logos/richmond.svg" alt="University of Richmond logo" onerror="this.parentNode.remove()"></span></div>
         <h3>University of Richmond</h3>
         <p class="deg">B.A. in Mathematics &middot; Minor in Data Science &amp; Statistics</p>
         <p class="meta">Phi Eta Sigma Honor Society &middot; Lambda Chi Alpha chapter treasurer, 2022&ndash;2023</p>
@@ -370,9 +385,9 @@
   <div class="wrap about">
     <h2 style="font-size:clamp(40px,5vw,56px);text-transform:uppercase">About</h2>
     <div class="copy">
-      <p>I don't see enterprise analytics and sports analytics as two separate careers. Both come down to getting the right data in front of the person making the call, in a form they trust.</p>
-      <p>I'm a Data Analyst at Optimum and a Football Analyst on SMU's coaching staff while completing a master's in data science at SMU. Before that I studied mathematics at the University of Richmond and interned in data roles at Exiger and Ingram Micro.</p>
-      <p>Long term, I'm building toward a full-time career in sports analytics.</p>
+      <p>Enterprise analytics and sports analytics run on the same principle: get the right data in front of the person making the call, in a form they trust.</p>
+      <p>Data Analyst at Optimum, focused on data pipelines, AI-driven reporting, and predictive modeling, while completing an M.S. in Data Science at SMU. Mathematics degree from the University of Richmond, data internships at Exiger and Ingram Micro, and a run as a Football Analyst on SMU's coaching staff.</p>
+      <p>Football analytics is still the side project. Sports analytics is still the long-term goal.</p>
     </div>
     <div class="toolkit">
       <span class="label">Languages &amp; analysis</span>
@@ -388,11 +403,11 @@
 <footer id="contact">
   <div class="wrap contact">
     <div>
-      <h2>Let's talk.</h2>
-      <p>Hiring for analytics, sports data, or something in between? I'd like to hear about it.</p>
+      <h2>Get in touch.</h2>
+      <p>Analytics, football data, or the work on this page: email is the fastest route.</p>
     </div>
     <ul class="contact-links">
-      <li><a data-link="email" href="#">Email <span>Write me</span></a></li>
+      <li><a data-link="email" href="#">Email <span>Send a note</span></a></li>
       <li><a data-link="linkedin" href="#">LinkedIn <span>Connect</span></a></li>
       <li><a data-link="github" href="#">GitHub <span>AndrewA2003</span></a></li>
       <li><a data-link="resume" href="#">Résumé <span>PDF</span></a></li>
